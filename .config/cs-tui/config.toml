@@ -1,0 +1,197 @@
+# cs-tui configuration. Edit and restart cs-tui.
+# This file is never overwritten by the app, so your comments are safe.
+# Every option below is shown commented out at its default; uncomment to change.
+# Location: this file (override with --config <path> or $CS_TUI_CONFIG).
+
+# ── Appearance ───────────────────────────────────────────────────────────────
+
+# Default theme: cyber | c64 | vt320 | dark | vapor | paper | gruvbox | custom
+# (You can also cycle themes at runtime via the Esc menu; that choice is
+#  remembered separately and overrides this on the next launch.)
+#theme = "cyber"
+
+# Custom palette. Set `theme = "custom"` above (or cycle to it in-app) to use it.
+# Each value is one of:
+#   - a hex color:   "#1e1e2e"  /  "#abc"  /  "1e1e2e"
+#   - "reset"        the terminal's own default color
+#   - an ANSI index  "0" .. "255"
+# Any color you omit falls back to the built-in default.
+#[colors]
+#background = "reset"
+#foreground = "#cdd6f4"
+#muted      = "#6c7086"
+#accent     = "#89b4fa"
+#heading    = "#89b4fa"   # panel/screen titles; defaults to accent when unset
+#success    = "#a6e3a1"
+#error      = "#f38ba8"
+#warning    = "#f9e2af"
+#border     = "#585b70"
+#selection  = "#313244"   # background fill of the selected list row
+
+# Selected-row emphasis:
+#   "fill" — fill the whole selected row with the `selection` color (default)
+#   "bar"  — just the ▌ bar + bold-accent text, no fill
+#selection = "fill"
+
+# Screen background and terminal transparency:
+#   "theme"       — use the theme's own background (cyber/vt320/dark are already
+#                   transparent; c64/vapor/paper/gruvbox are opaque). Default.
+#   "transparent" — never paint a backdrop; let the terminal's transparency show
+#                   through, whatever theme is active
+#   "opaque"      — always paint a solid backdrop (black for transparent themes),
+#                   ignoring terminal transparency
+#background_mode = "theme"
+
+# Compact mode: drop the blank-line / rule separators between list items for a
+# denser feed. true | false
+#compact = false
+
+# ── Time ─────────────────────────────────────────────────────────────────────
+
+# List timestamps: "relative" ("2h ago") or "absolute" ("2026-05-31 14:30").
+# Timestamp style for feeds and lists: relative | absolute. Chat (cIRC, C-Mail)
+# defaults to absolute regardless, since "3h" on forty consecutive lines says
+# nothing about when anything was said; setting this explicitly applies it
+# everywhere, chat included.
+#time_format = "relative"
+
+# Timezone for absolute timestamps: "utc" or a fixed UTC offset like
+# "-05:00" / "+02:00" / "+0530". (Auto-detecting the local zone isn't reliable
+# in a threaded app, so set your offset explicitly.) Setting it also lets a bare
+# /localtime in cIRC fill in your time.
+#timezone = "utc"
+
+# ── Behavior ─────────────────────────────────────────────────────────────────
+
+# Section to open on launch: feed | notifications | c-mail | circ |
+# bookmarks | topics | profile | journal | guilds | programs | settings
+#start_section = "feed"
+
+# Show NSFW posts by default (otherwise they're hidden until toggled).
+#nsfw = false
+
+# Require the two-step d → y confirmation before deleting a post/note.
+#confirm_deletes = true
+
+# Auto-refresh the feed in the background: new entries are prepended at the top
+# without moving your scroll position. Only runs while you're viewing the feed.
+# true | false
+#feed_autorefresh = true
+
+# How often (seconds) the background feed poll checks for new entries.
+# Minimum 10; lower values use more of the read rate limit.
+#feed_refresh_secs = 30
+
+# How often (seconds) the background poll refreshes the unread-notification
+# count shown in the header. Minimum 5; lower values surface new notifications
+# (and clear marked-read ones) sooner but use more of the read rate limit.
+#notifications_refresh_secs = 20
+
+# How often (seconds) the background poll refreshes the unread C-Mail count
+# shown in the header. Minimum 5; lower values surface new private mail sooner
+# but use more of the read rate limit.
+#cmail_refresh_secs = 20
+
+# Ring the terminal bell when new C-Mail arrives while you're in another section.
+# A toast is always shown; this adds an audible cue.
+#cmail_bell = false
+
+# External editor for composing posts/notes. Unset by default: composing uses
+# the built-in editor (soft-wrapping, multi-line paste, no external program).
+# Set this to compose in an external editor instead. GUI editors must block
+# until the file is closed, so pass a wait flag, e.g. "code --wait" or "subl -w".
+# ($VISUAL/$EDITOR are intentionally NOT consulted.)
+#editor = "nvim"
+
+# Command used to open a link, instead of the OS default handler (xdg-open,
+# open, or `cmd /C start`). Split on spaces and run directly, with no shell, so
+# quotes, globs and pipes are not interpreted. The URL is appended as the last
+# argument, unless an argument contains %s, which is replaced by it instead.
+# Only http and https links are ever opened, whatever this is set to.
+#browser = "firefox --new-tab"
+
+# Characters of post content shown in list previews.
+#preview_length = 200
+
+# Max rows for the inline image strip in post detail.
+#image_height = 20
+# How an image is resampled when it is scaled to fit: crisp (default), smooth,
+# medium, or sharp. `crisp` is nearest-neighbour, which is cheapest and keeps
+# hard edges on pixel art, but leaves visible aliasing on a downscaled
+# photograph; the other three are progressively better at photographs and cost
+# more CPU. That cost is paid once per picture per size, when it is first drawn,
+# and not again while you scroll.
+#image_sharpness = "sharp"
+# Force a terminal graphics protocol instead of probing for one: kitty, iterm2,
+# sixel, or halfblocks. Unset probes, which is right almost always; set this
+# only when the probe gets it wrong (no images in a terminal that supports them,
+# or a screenful of escape bytes in one that doesn't).
+#graphics_protocol = "kitty"
+# Animate the blink, wave and glitch text styles instead of drawing static
+# approximations of them. WARNING: this redraws the chat pane several times a
+# second for as long as any animated message is on screen, whether or not you
+# are looking at it, which costs battery for decoration. Off by default.
+#animate_styles = false
+
+# Initial jukebox volume for a fresh session (0-130; above 100 is soft
+# amplification). Adjust live with [ and ].
+#audio_volume = 50
+
+# Start each session with shuffle mode armed (same as pressing S; needs mpv +
+# yt-dlp). Music never starts on its own at launch: the first track is still
+# played by hand, and shuffle chains random jukebox posts from there.
+# true | false
+#shuffle = false
+
+# ── What other people can see ────────────────────────────────────────────────
+# These two publish your activity to other people on Cyberspace. Both are on by
+# default, because that is what the website does and what people in a room
+# expect. `update_check` below is different: it talks to GitHub, not Cyberspace,
+# and publishes nothing to anyone you talk to.
+
+# Announce your presence while a cIRC room is open.
+#   true  (default) your name is in that room's user list for as long as you
+#         have the room open, visible to everyone in it, including people
+#         reading on the website. cs-tui refreshes it on the cadence the server
+#         asks for, and removes you when you leave the room or quit cs-tui.
+#   false no presence is ever published and you never appear in the user list.
+#         You can still read the room and post in it exactly as before.
+#circ_presence = true
+
+# Publish a typing indicator while a C-Mail conversation is open.
+#   true  (default) the other participant sees the same "…is typing" the
+#         website shows while you type. It is refreshed while you keep typing
+#         and cleared when you stop, close the conversation, or quit cs-tui.
+#   false nothing is published and they never see you typing. You still see
+#         their indicator either way; this only controls your own.
+#cmail_typing = true
+
+# Check GitHub for a newer release of cs-tui.
+#   true  (default) at most once a day, in the background, cs-tui asks the
+#         project's release list whether a newer version exists. A newer one
+#         is announced once, then shown as a badge at the right of the tab bar,
+#         in the Esc menu, on quit and in `cs-tui --version` until you update.
+#         The request tells GitHub your address and that you run cs-tui.
+#         It never touches the Cyberspace API, carries no session token, and
+#         nothing is ever downloaded or installed: you are told a version and a
+#         link, and updating stays your decision.
+#   false no such request is ever made.
+#update_check = true
+
+# ── Input / connection ───────────────────────────────────────────────────────
+
+# Capture the scroll wheel for in-app scrolling. Off keeps native terminal mouse
+# behavior (drag to select/copy, ctrl/cmd-click to open links). --mouse forces
+# this on.
+#mouse = false
+
+# Render inline images on graphics-capable terminals. --no-images forces off.
+#images = true
+
+# Make links clickable via OSC 8 terminal hyperlinks (works in Ghostty, kitty,
+# WezTerm, iTerm2, foot, recent VTE terminals, Windows Terminal, tmux >= 3.4).
+# Off falls back to surfacing the bare URL for the terminal's own URL detection.
+#hyperlinks = true
+
+# API base URL (overrides the built-in default).
+#api_base = "https://api.cyberspace.online"
