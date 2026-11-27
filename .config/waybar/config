@@ -87,10 +87,11 @@
         "interval": 1,
         "format": "{icon}",
         "format-charging": "{icon}",
+        "format-discharging": "{icon}",
         "format-full": "{icon}",
         "format-icons": {
-            "default": ["", "", "", "", "", ""],
-            "charging": ["󱐋 ", "󱐋 ", "󱐋 ", "󱐋 ", ""],
+            "default": ["", "", "", "", ""],
+            "charging": ["󱐋 ", "󱐋 ", "󱐋 ", "󱐋 ", "󱐋 "],
             "full": ""
         },
         "tooltip": true,
