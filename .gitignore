@@ -1,5 +1,6 @@
 .secrets
 .local/bin/*
+.local/share/
 .local/share/*
 .local/lib/*
 .local/state/*
