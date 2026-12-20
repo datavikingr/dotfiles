@@ -8,6 +8,8 @@
     <Directory>chrome-apps.directory</Directory>
     <Include>
         <Filename>brave-mchjcckbphpejpmjjogpiadphjnmpgok-Default.desktop</Filename>
+        <Filename>brave-cinhimbnkkaeohfgghhklpknlkffjgod-Default.desktop</Filename>
+        <Filename>brave-fjfickdijmmddpndjafmhapoobddeoof-Default.desktop</Filename>
     </Include>
 </Menu>
 </Menu>

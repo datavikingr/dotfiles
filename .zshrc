@@ -38,6 +38,20 @@ if [ -f "$HOME/.config/scripts/global_colors.sh" ]; then
   source "$HOME/.config/scripts/global_colors.sh"
 fi
 
+# history
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt EXTENDED_HISTORY        # store timestamps with each entry
+setopt SHARE_HISTORY           # share history between all open sessions
+setopt INC_APPEND_HISTORY      # append to history file immediately
+setopt HIST_IGNORE_DUPS        # don't record consecutive duplicate commands
+setopt HIST_IGNORE_ALL_DUPS    # remove older duplicate entries
+setopt HIST_EXPIRE_DUPS_FIRST
+setopt HIST_FIND_NO_DUPS
+setopt HIST_SAVE_NO_DUPS
+setopt HIST_VERIFY
+
 #compinit
 bindkey -e
 zstyle :compinstall filename '/home/datavikingr/.zshrc'
